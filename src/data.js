@@ -20,6 +20,7 @@ export const GLANCE = [
 export const PROJECTS = [
   {
     name: 'Sheger Wheels', kind: 'Peer-to-peer car rental marketplace', cls: 'm1',
+    flip:true,category: 'Full-Stack',
     eyebrow: 'Addis Ababa', title: 'Rent a car from local owners', url: 'sheger-wheels-next-amanual-ewunetu.vercel.app',
     live: 'https://sheger-wheels-next-amanual-ewunetu.vercel.app/', src: 'https://github.com/Amanual-ew/sheger-wheels',
     image: '/images/sheger-wheels.png',
@@ -36,8 +37,9 @@ export const PROJECTS = [
     chips: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'NextAuth'],
   },
   {
-    name: 'Addis Eats', kind: 'Food ordering web app', cls: 'm2', flip: true,
-    eyebrow: 'Addis Eats', title: 'Delicious Ethiopian food, delivered to you', url: 'addis-eats-next-jowh.vercel.app',
+    name: 'Addis Eats', kind: 'Food ordering web app', cls: 'm2', flip: false,
+    eyebrow: 'Addis Eats', title: 'Delicious Ethiopian food, delivered to you',
+    category:"Frontend" ,url: 'addis-eats-next-jowh.vercel.app',
     live: 'https://addis-eats-next-jowh.vercel.app/', src: 'https://github.com/Amanual-ew/addis-eats',
     image: '/images/addis-eats.png',
     fallback: 'https://addis-eats-next-jowh.vercel.app/opengraph-image.png',
@@ -50,8 +52,33 @@ export const PROJECTS = [
     ],
     chips: ['React', 'Next.js'],
   },
+ 
+  {
+    name: 'Social Media Analysis System',
+    kind: 'Social Media Analytics Platform',
+    cls: 'm4',
+    flip: true, category: 'Data Analytics',
+    eyebrow: 'Data Analytics',
+    title: 'Turn social media data into meaningful insights',
+    url: 'github.com/Amanual-ew/socialmedia-analysis',
+    src: 'https://github.com/Amanual-ew/socialmedia-analysis',
+    image: '/images/social-media-analysis.png',
+    overview: 'A full-stack social media analytics application built with C# and React. It provides an interactive dashboard for analyzing customer activity, comparing performance, managing posts, and visualizing social media data over customizable date ranges.',
+    features: [
+      'Interactive analytics dashboard',
+      'Customer activity tracking and comparison',
+      'Social media post management',
+      'Data upload and analysis',
+      'Interactive charts and data visualization',
+      'Custom date-range filtering',
+    ],
+    chips: ['C#', 'React'],
+  },
+
   {
     name: 'Debre Tabor City Food Delivery', kind: 'University graduation project', cls: 'm3',
+    flip: false,
+    category: 'AI & Automation',
     eyebrow: 'Final-year project', title: 'Food delivery for Debre Tabor City', url: 'github.com/Amanual-ew',
     src: 'https://github.com/Amanual-ew/Food_delivery_system_for_Debretabor_city',
     overview: 'My final-year Computer Science project: a web-based food ordering and delivery management system built for Debre Tabor City.',
@@ -62,6 +89,36 @@ export const PROJECTS = [
     ],
     chips: ['PHP', 'MySQL'],
   },
+
+  {
+    name: 'Amanu AI',
+    kind: 'AI-Powered Telegram Bot',
+    cls: 'm5',
+    flip: true,
+    eyebrow: 'Artificial Intelligence',
+    title: 'Your personal AI assistant on Telegram',
+    url: 't.me/amanu_ai_bot',
+    live: 'https://t.me/amanu_ai_bot',
+    src: 'https://github.com/Amanual-ew/telegram-ai-bot',
+    overview: 'An AI-powered Telegram chatbot built to provide conversational assistance through text and image interactions. It uses Cloudflare Workers for serverless processing and Cloudflare KV for maintaining conversation history.',
+    features: [
+      'AI-powered text conversations',
+      'Image understanding integration',
+      'Conversation history and memory',
+      'User commands: /start, /help and /clear',
+      'Telegram Bot API integration',
+      'Serverless deployment with Cloudflare Workers',
+    ],
+    chips: [
+      'JavaScript',
+      'Telegram Bot API',
+      'Cloudflare Workers',
+      'Cloudflare KV',
+      'Groq API',
+    ],
+  },
+
+
 ]
 
 export const SKILLS = [

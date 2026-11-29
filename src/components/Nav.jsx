@@ -4,8 +4,13 @@ function ThemeToggle() {
   const [dark, setDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
   useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light' }, [dark])
   return (
-    <button className="tog" onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
-      {dark ? '☀' : '☾'}
+    <button
+      className="tog"
+      data-mode={dark ? 'dark' : 'light'}
+      onClick={() => setDark(!dark)}
+      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+    >
+      <span className="icon">{dark ? '☀' : '☾'}</span>
     </button>
   )
 }
@@ -36,7 +41,7 @@ export default function Nav({ active }) {
           {LINKS.map(([id, t]) => (
             <a key={id} href={`#${id}`} className={active === id ? 'act' : ''} onClick={() => setMenuOpen(false)}>{t}</a>
           ))}
-          <a className="cta" href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+          <a className={active === 'contact' ? 'cta act' : 'cta'} href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
 
         <div className="header-actions">
