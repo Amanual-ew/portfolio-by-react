@@ -180,6 +180,6 @@ export const PROJECTS = [
 export const SKILLS = [
   ['Frontend', ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS']],
   ['Backend', ['.NET/C#', 'NodeJS', 'PHP', 'Python', 'Prisma', 'NextAuth', 'REST APIs']],
-  ['Databases', ['PostgreSQL', 'MySQL']],
+  ['Databases', ['PostgreSQL', 'MySQL', 'MongoDB']],
   ['Tools', ['Git', 'GitHub', 'VS Code', 'Vercel', 'Railway', 'Responsive design']],
 ]
