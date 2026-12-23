@@ -8,16 +8,67 @@ export const TELEGRAM_USERNAME = '@amanu_ew2'
 export const CV = '/Amanual_Ewunetu_CV.pdf'
 
 export const ROLES = ['Full-stack developer', 'React and Next.js builder', 'Problem solver for Addis Ababa']
-export const TECH = ['React', 'Next.js', 'TypeScript', 'PHP', 'Python', 'Prisma', 'PostgreSQL', 'MySQL', 'Tailwind CSS', 'Git']
-
+export const TECH = [
+  'Node.js',
+  'Express.js',
+  'C#',
+  '.NET',
+  'React',
+  'Next.js',
+  'TypeScript',
+  'PHP',
+  'Python',
+  'Prisma',
+  'PostgreSQL',
+  'MySQL',
+  'Tailwind CSS',
+  'Git',
+];
 export const GLANCE = [
   ['Location', 'Addis Ababa, Ethiopia'],
   ['Education', 'BSc Computer Science, Debre Tabor University'],
   ['Currently', 'Full Stack Development at IBT College'],
-  ['Main stack', 'Next.js, TypeScript, Prisma, PostgreSQL'],
+  ['Main stack', '.Net/C#, Node.js, Next.js, TypeScript, Prisma, PostgreSQL'],
 ]
 
 export const PROJECTS = [
+   {
+    name: 'TradeEthiopia Smart Task Manager',
+    kind: 'Full-Stack Task Management Platform',
+    cls: 'm5',
+    flip: true,
+    category: 'Full-Stack',
+    eyebrow: 'Productivity & Automation',
+    title: 'Plan tasks, manage deadlines, and stay productive',
+    url: 'smart-task-manager-dun-kappa.vercel.app',
+    live: 'https://smart-task-manager-dun-kappa.vercel.app/',
+    overview: 'A full-stack productivity platform designed to help individuals organize tasks, manage deadlines, and track their progress. Users can create tasks and subtasks, organize work with custom categories, and plan activities using daily, weekly, and yearly calendar views. The platform also provides automated email reminders 24 hours before deadlines, even when users are logged out.',
+    features: [
+      'Secure authentication with OTP verification',
+      'Google authentication integration',
+      'Task creation, editing, and deletion',
+      'Subtask management with live completion progress',
+      'Task priorities and status tracking',
+      'Custom personal task categories',
+      'Daily, weekly, and yearly calendar views',
+      'Automated 24-hour deadline email reminders',
+      'Background reminder scheduling',
+      'Timezone-aware scheduling for Africa/Addis_Ababa',
+      'Responsive productivity dashboard',
+    ],
+    chips: [
+      'React',
+      'TypeScript',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Mongoose',
+      'JWT',
+      'Google OAuth',
+      'Vercel',
+      'Railway',
+    ],
+  },
   {
     name: 'Sheger Wheels', kind: 'Peer-to-peer car rental marketplace', cls: 'm1',
     flip:true,category: 'Full-Stack',
@@ -78,7 +129,7 @@ export const PROJECTS = [
   {
     name: 'Debre Tabor City Food Delivery', kind: 'University graduation project', cls: 'm3',
     flip: false,
-    category: 'AI & Automation',
+    category: 'Full-Stack',
     eyebrow: 'Final-year project', title: 'Food delivery for Debre Tabor City', url: 'github.com/Amanual-ew',
     src: 'https://github.com/Amanual-ew/Food_delivery_system_for_Debretabor_city',
     overview: 'My final-year Computer Science project: a web-based food ordering and delivery management system built for Debre Tabor City.',
@@ -94,6 +145,7 @@ export const PROJECTS = [
     name: 'Amanu AI',
     kind: 'AI-Powered Telegram Bot',
     cls: 'm5',
+    category:'AI & Automation',
     flip: true,
     eyebrow: 'Artificial Intelligence',
     title: 'Your personal AI assistant on Telegram',
@@ -119,11 +171,15 @@ export const PROJECTS = [
   },
 
 
+ 
+
+
+
 ]
 
 export const SKILLS = [
   ['Frontend', ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS']],
-  ['Backend', ['PHP', 'Python', 'Prisma', 'NextAuth', 'REST APIs']],
+  ['Backend', ['.NET/C#', 'NodeJS', 'PHP', 'Python', 'Prisma', 'NextAuth', 'REST APIs']],
   ['Databases', ['PostgreSQL', 'MySQL']],
-  ['Tools', ['Git', 'GitHub', 'VS Code', 'Vercel', 'Responsive design']],
+  ['Tools', ['Git', 'GitHub', 'VS Code', 'Vercel', 'Railway', 'Responsive design']],
 ]
