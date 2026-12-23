@@ -168,12 +168,32 @@ export const PROJECTS = [
       'Cloudflare KV',
       'Groq API',
     ],
+   },
+    {
+    name: 'Fyda Health',
+    kind: 'Healthcare management platform',
+    cls: 'm1',
+    flip: true,
+    category: 'Backend',
+    eyebrow: 'Healthcare Technology',
+    title: 'Building a modular healthcare management system',
+    url: '',
+    live: '',
+    src: 'https://github.com/Amanual-ew/Fayda_health',
+    image: '/images/fyda-health.png',
+    fallback: '',
+    overview: 'A healthcare management platform built with ASP.NET Core and C#. The backend follows a modular architecture, organizing healthcare-related functionality into independent modules with shared services, centralized configuration, authentication, and API documentation. Designed to provide a maintainable foundation for healthcare application workflows.',
+    features: [
+      'Modular architecture for organizing healthcare-related functionality',
+      'RESTful API development using ASP.NET Core',
+      'JWT-based authentication support',
+      'Centralized configuration and dependency injection',
+      'Input validation using FluentValidation',
+      'API documentation with Swagger and OpenAPI',
+      'Dedicated test project for application quality',
+    ],
+    chips: ['C#', '.NET 10', 'ASP.NET Core', 'JWT', 'FluentValidation', 'Swagger'],
   },
-
-
- 
-
-
 
 ]
 
