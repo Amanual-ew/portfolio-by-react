@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import Media from './Media.jsx'
 
 export default function Modal({ p, onClose }) {
@@ -8,7 +9,7 @@ export default function Modal({ p, onClose }) {
     const previous = document.activeElement
     const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    box.current.querySelector('.x').focus()
+    box.current.querySelector('.close').focus()
 
     const onKey = (e) => {
       if (e.key === 'Escape') { onClose(); return }
@@ -23,29 +24,30 @@ export default function Modal({ p, onClose }) {
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = overflow
-      if (previous && previous.focus) previous.focus()
+      previous?.focus?.()
     }
   }, [])
 
-  return (
+  return createPortal(
     <div className="overlay" onClick={onClose}>
-      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="pm-title" ref={box} onClick={(e) => e.stopPropagation()}>
-        <button className="x" onClick={onClose} aria-label="Close project details">×</button>
-        <Media p={p} modal />
-        <div className="mbody">
-          <h3 id="pm-title">{p.name}</h3>
+      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" ref={box} onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="close" onClick={onClose} aria-label="Close project details">×</button>
+        <Media p={p} />
+        <div className="modal-body">
           <p className="kind">{p.kind}</p>
+          <h3 id="modal-title">{p.name}</h3>
           <p>{p.overview}</p>
           <h4>Key features</h4>
           <ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
           <h4>Built with</h4>
-          <ul className="chips">{p.chips.map((c) => <li key={c}>{c}</li>)}</ul>
+          <p>{p.chips.join(', ')}</p>
           <div className="btns">
             {p.live && <a className="btn primary" href={p.live} target="_blank" rel="noreferrer">Visit live demo</a>}
-            <a className="btn" href={p.src} target="_blank" rel="noreferrer">View source code</a>
+            {p.src && <a className="btn" href={p.src} target="_blank" rel="noreferrer">View source code</a>}
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

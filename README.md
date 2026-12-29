@@ -1,39 +1,32 @@
-# Profile — Addis Eats
+# Amanual Ewunetu — Developer Portfolio
 
-## What I recorded
-Opened React DevTools → Profiler → recorded while adding a dish from the menu.
+A responsive React + Vite portfolio featuring a dark editorial visual system, animated hero composition, project showcase, skills, background, and contact links.
 
-## Before
-- Flamegraph showed the **whole Menu re-rendered** every time `addItem` was called.
-- ~14ms for 40 dishes on a throttled CPU (6× slowdown).
+## Run locally
 
-## What I found
-The `items` array in the Zustand store changes on every add — and `Menu`
-was reading it (`useCartStore(state => state.items)`) to pass `cartItem`
-down to each `Card`. So every add forced all 40 Cards to re-render.
+```bash
+npm install
+npm run dev
+```
 
-Wait — after the Day 32 migration, `Menu` no longer reads the cart at all.
-`Card` reads it directly. So the re-render culprit was gone.
+## Production build
 
-## Actual finding
-Recording while adding a dish showed:
-- **Menu**: 1 render (expected — it re-rendered because its own fetch resolved).
-- **Card ×40**: 0 renders on add. ✓
-- **Header**: 1 render (count changed — expected).
-- **CartRow**: 0 renders.
-- **Footer**: 0 renders.
+```bash
+npm run build
+npm run preview
+```
 
-## One thing I did change
-The `Header` re-rendered on *every* cart mutation, including `remove` when
-the count didn't actually change. Cause: reading `selectCount` — which is a
-derived number, but the Zustand comparison is referential; the previous
-value is a number, so `Object.is(prev, next)` works. So this was already
-fine.
+## Customize content
 
-## What I actually fixed
-Nothing — after the Day 32 migration, the re-renders were already minimal.
+- `src/data.js` — contact details, education, skills, and project information.
+- `src/components/Hero.jsx` — hero content and profile image.
+- `src/components/Projects.jsx` — project gallery and filters.
+- `src/components/Background.jsx` — skills and about sections.
+- `src/index.css` — theme, layout, responsive styles, and animations.
+- `public/` — CV, profile image, and project assets.
 
-## What I removed
-An earlier `useCallback` on `handleAdd` in `Menu.jsx` — it was a leftover
-from the context days and made no measurable difference now that actions
-come from the store. Removed it to keep the code honest.
+Animations respect the visitor's reduced-motion preference.
+
+## Social links
+
+The hero and contact sections use accessible inline SVG icons for GitHub, LinkedIn, Telegram, WhatsApp, phone, and email. Social destinations are sourced from `src/data.js`; update those constants if your public profile URLs change.
